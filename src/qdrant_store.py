@@ -27,9 +27,7 @@ def get_qdrant_client() -> QdrantClient:
     and runs get_collections() as a health check.
     """
     url = os.getenv("QDRANT_URL", "http://localhost:6333").strip()
-    api_key = os.getenv("QDRANT_API_KEY", "").strip() or None
-
-    client = QdrantClient(url=url, api_key=api_key, timeout=60)
+    client = QdrantClient(url=url, timeout=60)
 
     # Requirement 1: Health check via get_collections()
     try:
